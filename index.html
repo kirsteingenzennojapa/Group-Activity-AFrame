@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="js/controls.js"></script>
+  <title>A-Frame Group Project - Lectures 1 & 2</title>
+</head>
+<body>
+  <a-scene shadow="type: pcfsoft">
+
+    <!-- ASSET MANAGEMENT SYSTEM -->
+    <a-assets>
+      <!-- Textures -->
+      <img id="ground" src="assets/textures/grass-texture.jpg">
+      <img id="sky" src="assets/textures/clear-sky.jpg">
+      <img id="brick" src="assets/textures/brick-floor.jpg">
+
+      <!-- 3D Models -->
+      <a-asset-item id="house" src="assets/models/house/scene.gltf"></a-asset-item>
+      <a-asset-item id="tree" src="assets/models/tree/scene.gltf"></a-asset-item>
+      <a-asset-item id="car" src="assets/models/car/scene.gltf"></a-asset-item>
+    </a-assets>
+
+    <!-- SKY -->
+    <a-sky src="#sky" color="#87CEEB"></a-sky>
+
+    <!-- GROUND -->
+    <a-plane src="#ground"
+             rotation="-90 0 0"
+             scale="40 40 1"
+             repeat="10 10"
+             shadow="receive: true">
+    </a-plane>
+
+    <!-- LIGHTING -->
+    <a-entity light="type: ambient; intensity: 0.4"></a-entity>
+    <a-entity light="type: directional; color: #ffffff; intensity: 0.9; castShadow: true" position="3 6 4"></a-entity>
+    <a-entity light="type: point; color: #ffeb3b; intensity: 1.2; distance: 15" position="2 3 -2"></a-entity>
+
+    <!-- CAMERA -->
+    <a-entity id="mainCamera"
+              camera
+              position="0 1.6 8"
+              look-controls
+              wasd-controls-enabled="false"
+              scroll-zoom="speed: 0.7; min: 4; max: 20"
+              shift-pan="speed: 0.02">
+    </a-entity>
+
+    <!-- HOUSE MODEL -->
+    <a-entity gltf-model="#house"
+              position="1 -0.1 -9"
+              scale="0.7 0.7 0.7"
+              rotation="0 180 0"
+              shadow="cast: true; receive: true">
+    </a-entity>
+
+    <!-- TREE MODEL -->
+    <a-entity gltf-model="#tree"
+              position="-5 0 -6"
+              scale="1.5 1.5 1.5"
+              shadow="cast: true; receive: true">
+    </a-entity>
+
+    <!-- CAR MODEL -->
+    <a-entity gltf-model="#car"
+          position="-12 -0.05 7"
+          scale="0.5 0.5 0.5"
+          rotation="0 360 0"
+          shadow="cast: true; receive: true">
+    </a-entity>
+
+  </a-scene>
+</body>
+</html>
